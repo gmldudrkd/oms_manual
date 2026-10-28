@@ -380,239 +380,241 @@ WMS - OMS 간 데이터 싱크를 위해 WMS 에 전송한 데이터를 변경�
 --- 
 ## 📄 Promotion 
 
-> 메뉴 위치 : **Promotion > Promotion List**  
-> 주문 조건에 맞으면 무상 제품(사은품·패키지)을 **0원 상품으로 주문에 자동 추가**하는 기능입니다. 프로모션은 OMS 에서 등록·관리하고, 공홈 적용 프로모션은 OMS 가 공홈으로 전송합니다.
+> 주문이 조건에 맞으면 무상 제품(사은품·패키지)을 **0원 상품으로 주문에 자동 추가**하는 기능입니다.  
+> 프로모션은 **OMS 에서 등록·관리**하고, 공홈 적용 프로모션은 OMS 가 공홈으로 전송합니다.  
+> 아래는 화면을 보며 순서대로 확인할 수 있도록 정리한 내용입니다. 상세 사용법은 👉 [프로모션 메뉴얼](/docs/promotion/promotion-overview)
 
-### 프로모션 상태
-
-| 상태 | 의미 |
-|------|------|
-| **Draft** | 임시 저장. 기간이 되어도 적용되지 않음 (공홈 전송도 안 함) |
-| **Scheduled** | 저장 완료, 시작일 대기 중 |
-| **Active** | 진행 중 (주문에 적용) |
-| **Ended** | 종료. 종료일 경과 / 증정 재고 소진 / **Force Stop** 중 하나. 다시 재개할 수 없음 |
-| **Deleted** | 삭제됨. 조회만 가능하고 수정·복구 불가 |
+| 순서 | 주제 | 화면 |
+|:---:|------|------|
+| 1 | 프로모션 기본 개념 | (메뉴얼) |
+| 2 | 프로모션 목록 조회 | Promotion > Promotion List |
+| 3 | 프로모션 등록 | Promotion List > + Add Promotion |
+| 4 | 수정 · 종료 · 삭제 | 프로모션 상세 |
+| 5 | 템플릿 · 멀티 등록 | Promotion > Template |
+| 6 | 주문 · 재고에서 확인 | Order Detail |
 
 ---
 
-### 프로모션 등록
+### 1. 프로모션 기본 개념
+
+#### ✅ 프로모션 = 조건(Target) + 증정(Reward) + 기간 + 채널
+
+| 구분 | 질문 | 예시 |
+|------|------|------|
+| **Target** | **무엇을 사면** 증정하나요? | 핸드크림 A 를 사면 / 5만원 이상 사면 / 무엇이든 사면 |
+| **Reward** | **무엇을 증정**하나요? | 미니 향수 1개 / 하트 패키지 |
+
+#### ✅ Promotion Type 2가지
+
+| 타입 | 증정품 | 채널 선택 | 증정 수량 | Target Type |
+|------|--------|-----------|-----------|-------------|
+| **GWP** (Gift With Purchase) | 사은품(제품) | **1개만** | Total / Alert **입력** (OMS 에서 관리) | Specific Product / Order Amount / All Product |
+| **Packaging Benefit** | 패키지 (예: 하트 패키지) | **여러 개** | **제한 없음** | Specific Product / All Product |
+
+#### ✅ 프로모션 상태 5가지
+
+| 상태 | 의미 | 주문 적용 |
+|------|------|:--------:|
+| **Draft** | 임시 저장. 기간이 되어도 **적용되지 않음** (공홈 전송도 안 함) | ❌ |
+| **Scheduled** | 저장 완료, 시작일 대기 중 | ❌ |
+| **Active** | 진행 중 | ✅ |
+| **Ended** | 종료일 경과 / 증정 재고 소진 / **Force Stop**. **재개 불가** | ❌ |
+| **Deleted** | 삭제됨. 조회만 가능, 수정·복구 불가 | ❌ |
+
+- **Save** 하면 기간에 따라 **Scheduled** 또는 **Active** 로 자동 설정되고, 이후 상태는 시간·재고에 따라 자동으로 바뀝니다.
+
+👉 상세 : [프로모션 개요](/docs/promotion/promotion-overview)
+
+---
+
+### 2. 프로모션 목록 조회
+
+> 화면 : **Promotion > Promotion List**
+
+#### ✅ 기본 조회 조건
+
+- 진입 시 **Status = Active**, **Promotion Period = 오늘 기준 ±3개월** 로 자동 조회됩니다.
+- 상단 **Brand & Corp** 의 프로모션만 보이며, 바꾸면 자동으로 다시 조회됩니다.
+- 원하는 프로모션이 안 보이면 **Status** 와 **Brand & Corp** 를 먼저 확인하세요.
+
+#### ✅ 검색
+
+| 검색 항목 | 사용 방법 |
+|-----------|-----------|
+| **Search** | ID / Title / Created By / Updated By / Reward·Target 의 Product Name · SKU Code · SAP Code |
+| **Promotion Period** | 검색 기간과 프로모션 기간이 **하루라도 겹치면** 조회 |
+| **Status** | Scheduled / Active / Ended / Draft / Deleted |
+| **Channel** | 현재 Brand & Corp 의 채널 |
+
+- **Title** : 키워드 1개, **2글자 이상**, 부분일치
+- Title 외 항목 : **줄바꿈으로 여러 키워드** 검색 가능 (SAP Code 목록 붙여넣기)
+
+#### ✅ 목록 컬럼
+
+| 컬럼 | 설명 |
+|------|------|
+| **Target Type** | Specific Product / Order Amount / All Product |
+| **Reward Product** | 증정 제품 (`제품명 · SKU`). Order Amount 는 구간별로 잔여가 가장 적은 제품 1개 |
+| **Stock (Remaining / Total)** | 증정 잔여 / 전체. **조회 시점 기준** → 최신 수량은 **Search / Refresh**. 패키지는 `-` |
+| **Trigger Channels** | 적용 채널 (3개 초과 시 `+n more`) |
+| **Created By / Updated By** | 등록자(Import 는 `import`) / 마지막 수정자 |
+
+#### ✅ 화면에서 같이 보여줄 기능
+
+| 기능 | 설명 |
+|------|------|
+| **Calendar View** | `N results` 옆 토글. 월 캘린더에 기간을 막대로 표시, 상시 프로모션은 상단 **Always-on** 영역에 따로 표시. 클릭 → 요약 패널 → **Open Promotion** |
+| **Export** | 현재 검색 결과 전체를 엑셀로 다운로드 |
+| **Import** | **Download Template** 으로 양식 받기 → **Upload Excel** → **Draft** 로 일괄 생성. 오류 행만 건너뛰고 `Row N: 오류 항목` 으로 안내 |
+
+👉 상세 : [프로모션 목록](/docs/promotion/promotion-list)
+
+---
+
+### 3. 프로모션 등록
+
+> 화면 : **Promotion List > + Add Promotion**
 
 #### ✅ 등록 순서
 
-**Promotion List** 우측 상단 **+ Add Promotion** 클릭 후 아래 순서로 입력합니다.
+1. 상단 **Brand & Corp** 확인
+2. **Basic Info** : Promotion Name(50자), Promotion Type, Promotion Goal, Start / End DateTime(분 단위, 시작일 과거 불가), 필요 시 **Always On**
+3. **Sales Channel** : GWP 는 1개, Packaging Benefit 은 여러 개
+4. **Target** : 무엇을 사면?
+5. **Reward** : 무엇을 증정? (GWP 는 수량 입력)
+6. **Apply Simulation** 으로 확인
+7. **Change Status > Save** (또는 Draft)
 
-1. **Basic Info** : Promotion Name(최대 50자), Promotion Type, Promotion Goal, Start / End DateTime 입력
-    - 종료일 없이 계속 운영하려면 **Always On** 을 켭니다.
-    - 하단 기간 요약 박스에서 예상 상태·D-day·총 기간을 바로 확인할 수 있습니다.
-2. **Sales Channel** : 적용할 채널 선택
-3. **Target** : "무엇을 사면 증정할지" 설정
-4. **Reward** : "무엇을 증정할지" 제품과 수량 설정
-5. **Apply Simulation** (선택) : 테스트 채널·장바구니를 구성해 프로모션이 제대로 걸리는지 미리 확인
-6. **Change Status** 에서 **Draft**(임시저장) 또는 **Save**(저장)
-
-:::tip
-자주 쓰는 설정은 **Save as Template** 으로 저장해 두고, 다음 등록 때 **Load Template** 으로 불러오세요.  
-템플릿에는 기간·채널·재고 수량이 저장되지 않으니, 불러온 뒤 **기간과 채널, 수량을 입력**하고 저장하면 됩니다. (템플릿 관리는 아래 [프로모션 템플릿](#프로모션-템플릿-promotion-template) 참고)
+:::danger Brand & Corp 는 저장 후 변경할 수 없습니다
+저장 전에 바꾸면 입력값이 모두 초기화되고, 저장 후에는 상태와 관계없이 변경할 수 없습니다.
 :::
 
-#### ✅ Promotion Type 선택
+#### ✅ Target Type 3가지
 
-| 타입 | 용도 | 채널 선택 | 증정 수량 |
-|------|------|-----------|-----------|
-| **GWP** | 제품 구매 시 사은품 증정 | **1개만** 선택 | Total / Alert 수량 입력 필요 |
-| **Packaging Benefit** | 제품 구매 시 패키지 증정 (예: 하트 패키지) | **여러 개** 선택 가능 | 수량 제한 없음 (입력 불필요) |
+| Target Type | 이럴 때 사용 | 설정 |
+|-------------|-------------|------|
+| **Specific Product** | 특정 제품을 사면 | Target Product → **Any / All** → **Purchase Quantity**(1~99) → **Reward Basis** |
+| **Order Amount** | 주문 금액 구간별로 (**GWP 전용**) | **+ Add Range**(최대 5개) → 구간별 Reward → 필요 시 Excluded Product |
+| **All Product** | 무엇이든 사면 | 필요 시 Excluded Product → **Reward Basis** |
 
-- **Packaging Benefit** 은 Reward 에서 **패키지 제품만** 검색됩니다.
-- **Packaging Benefit** 은 제품과 1:1 매칭 증정으로 Target Type **Specific Product**, **All Product** 만 사용가능하며 구매 수량만큼 증정(**Per product quantity**)으로 고정됩니다.
-  - Target Type **Order Amount** 는 주문 당 증정만 가능하기에 **Packaging Benefit** 에선 사용불가합니다.
+**Any / All 예시** — Target Product A, B / Purchase Quantity 2
 
-#### ✅ Target 설정
+| 구매 | **Any** (합쳐서 2개 이상) | **All** (A·B 세트 2개 이상) |
+|------|:----:|:----:|
+| A 1개 | ❌ | ❌ |
+| A 1개 + B 1개 | ✅ | ❌ |
+| A 2개 | ✅ | ❌ |
+| A 2개 + B 2개 | ✅ | ✅ |
 
-| Target Type | 이럴 때 사용 | 설정 방법 |
-|-------------|-------------|-----------|
-| **Specific Product** | 특정 제품을 사면 증정 | Target Product 검색·추가 → **Target Purchase Basis** 선택 (**Any** : 하나만 사도 증정 / **All** : 모두 사야 증정) → **Purchase Quantity**(최소 구매 수량, 1~99) → **Reward Basis** 선택 |
-| **Order Amount** | 주문 금액 구간별로 증정 (GWP 전용) | **+ Add Range** 로 금액 구간 추가(최대 5개) → 필요 시 **Excluded Product**(금액에서 뺄 제품, 예: 쇼핑백) 설정 |
-| **All Product** | 어떤 제품이든 사면 증정 | 필요 시 **Excluded Product** 설정 → **Reward Basis** 선택 |
+**Reward Basis** — Target 제품 3개 구매 시
 
-- **Reward Basis** : **Per order**(주문당 1세트 증정) / **Per product quantity**(구매 수량만큼 증정)
-- **Order Amount** 구간은 `하한 이상 ~ 상한 미만` 으로 판정하며, 앞 구간의 상한이 다음 구간의 하한으로 자동 연결됩니다. 상한 없음(**No maximum limit**)은 마지막 구간에만 설정할 수 있어요.
+| 선택 | 증정 |
+|------|------|
+| **Per order** (주문당 1세트) | 1개 |
+| **Per product quantity** (구매 수량만큼) | 3개 |
 
-:::tip 제품 검색 방법
-Product name / SAP Code / ModelPack2 중 선택 후 키워드를 입력하면 검색됩니다. (키워드 입력 전에는 목록이 보이지 않아요)
-- 키워드 **1개** → 포함된 제품 모두 조회 (부분일치)
-- 키워드 **2개 이상**(줄바꿈) → 입력값과 **정확히 같은** 제품만 조회
+- Packaging Benefit 은 **Per product quantity 고정**입니다.
+
+**Order Amount 예시** — KR 법인
+
+| 구간 | 주문 금액 | 증정 |
+|------|-----------|------|
+| Range 1 | `KRW 50,000 ≤ ~ < KRW 100,000` | 미니 핸드크림 |
+| Range 2 | `KRW 100,000 ≤ ~ Unlimited` | 퍼퓸 샘플 세트 |
+
+- 주문 금액이 속한 **한 구간만** 증정 (12만원 → Range 2 만)
+- 하한 포함 ~ 상한 미포함, 구간 경계는 자동 연결, 무제한은 마지막 구간만
+- **Excluded Product** 는 금액 계산에서 제외 (쇼핑백으로 금액 채우기 방지)
+
+:::tip 제품 검색
+Product name / SAP Code / ModelPack2 선택 후 입력. **입력 전에는 목록이 보이지 않습니다.**  
+키워드 1개 → 부분일치 / 2개 이상(줄바꿈) → 정확일치
 :::
 
 #### ✅ Reward 설정
 
-1. 증정할 제품 검색·추가
-    - Target Type 이 **Order Amount** 이면 금액 구간 카드별로 제품을 추가합니다.
-    - Promotion Type 이 **Packaging Benefit** 일 경우 카테고리가 Package 인 제품만 검색 가능합니다.
-2. **Reward Type** 선택 (Specific Product / Order Amount 일 때)
-    - **Default Gift** : 등록한 제품을 모두 증정
-    - **Option Select** : 등록한 제품(최대 10개) 중 고객이 **1개를 골라** 받음 — **공홈(Official) 채널에서만** 사용 가능
-    - All Product 는 항상 Default Gift 로 동작합니다.
-3. (GWP) 제품별 **Total**(총 증정 수량)과 **Alert**(알림 기준 수량) 입력
-    - **Sold / Remaining** 은 자동 계산됩니다.
-    - **Order Amount** 는 구간 카드 아래 **Shared SKU Inventory** 표에서 SKU 별로 한 번만 입력합니다. 같은 제품을 여러 구간에 넣어도 재고는 하나로 공유돼요.
+| 항목 | 설명 |
+|------|------|
+| **Reward Type** | **Default Gift** : 등록 제품 모두 증정 / **Option Select** : 고객이 1개 선택, **공홈 채널 전용**, 최대 10개 (All Product 는 항상 Default Gift) |
+| **Total / Alert** (GWP) | 총 증정 수량 / 알림 기준 수량. **Sold · Remaining** 은 자동 계산 |
+| **Shared SKU Inventory** (Order Amount) | 구간이 달라도 같은 SKU 는 수량을 **한 번만** 입력, 모든 구간이 공유 |
+| Packaging Benefit | 패키지(PACKAGE) 제품만 검색, 수량 입력 없음 |
 
 #### ✅ 저장
 
 | 버튼 | 동작 |
 |------|------|
-| **Draft** | 필수값 없이 임시 저장. 기간이 되어도 적용되지 않음 (End Date 가 비어 있으면 Always-on 으로 저장할지 확인 팝업 노출) |
-| **Save** | 필수값 확인 → 우측 **Summary** 로 이동해 설정 내용 강조 → 확인 팝업에서 저장. 기간에 따라 **Scheduled** 또는 **Active** 로 자동 설정 |
+| **Draft** | 필수값 없이 임시 저장. **기간이 되어도 적용 안 됨** |
+| **Save** | 필수값 검증 → 우측 **Summary** 강조 → 확인 팝업 → 기간에 따라 Scheduled / Active |
 
-- 누락된 필수값이 있으면 항목 목록이 안내되고 저장되지 않습니다.
-- 신규 등록 후 저장하면 생성된 프로모션의 상세 화면으로 이동합니다.
+👉 상세 : [프로모션 등록·수정](/docs/promotion/promotion-create)
 
 ---
 
-### 프로모션 수정·종료·삭제
+### 4. 수정 · 종료 · 삭제
+
+> 화면 : 목록에서 프로모션 클릭 → 상세 화면 → **Change Status**
 
 #### ✅ 상태별 가능한 작업
 
-목록에서 프로모션을 클릭해 상세 화면에서 수정합니다. 상태에 따라 수정할 수 있는 범위가 다릅니다.
+| 상태 | 수정 가능 범위 | Save | Force Stop | Delete |
+|------|---------------|:----:|:----------:|:------:|
+| **Draft** | 전체 (Brand & Corp 제외) | ✅ | - | ✅ |
+| **Scheduled** | 전체 (Brand & Corp 제외) | ✅ | - | ✅ |
+| **Active** | 종료일, Total / Alert, Target Product **추가** | ✅ | ✅ | - |
+| **Ended / Deleted** | 조회만 | - | - | - |
 
-| 상태 | 수정 가능 범위 | Draft | Save | Force Stop | Delete | 템플릿 |
-|------|---------------|:-----:|:----:|:----------:|:------:|--------|
-| **Draft** | 전체 | ✅ | ✅ | - | ✅ | Load / Save |
-| **Scheduled** | 전체 | - | ✅ | - | ✅ | Save 만 |
-| **Active** | 종료일, 증정 수량(Total / Alert), Target Product **추가** | - | ✅ | ✅ | - | Save 만 |
-| **Ended** | 조회만 가능 | - | - | - | - | - |
-| **Deleted** | 조회만 가능 | - | - | - | - | - |
-
-:::warning 진행 중(Active) 프로모션 수정 시 유의사항
-- 종료일은 **현재 시각 이후**로만 바꿀 수 있습니다. 앞당기면 변경된 종료일 이후 결제된 주문에는 적용되지 않아요. (Always On 인 경우 종료일 수정 불가)
-- Target Product 는 **추가만** 가능하고, 이미 등록된 제품은 삭제할 수 없습니다.
-- 증정 제품(Reward Product)이나 제외 제품(Excluded Product)을 바꿔야 한다면 **Force Stop 후 새 프로모션으로 등록**하세요.
+:::warning 진행 중(Active) 프로모션
+- 종료일은 **현재 시각 이후**로만 변경 (Always On 이면 변경 불가)
+- Target Product 는 **추가만** 가능, 기존 제품 삭제 불가
+- 증정품 · 제외 제품을 바꾸려면 **Force Stop 후 새로 등록**
 :::
 
-#### ✅ 진행 중인 프로모션 강제 종료 (Force Stop)
-
-1. Active 상태 프로모션 상세에서 **Change Status > Force Stop** 클릭
-2. 확인 팝업에서 **Confirm**
-3. 즉시 **Ended** 로 변경되며, 이후 결제된 주문에는 적용되지 않습니다. (재개 불가)
-
-#### ✅ 프로모션 삭제 (Delete)
-
-**Draft / Scheduled** 상태에서만 삭제할 수 있습니다.
-
-1. 상세에서 **Change Status > Delete** 클릭
-2. 확인 창에 **`delete`** 를 입력 후 삭제
-3. 상태가 **Deleted** 로 변경됩니다. 설정 내용은 조회용으로 남지만 수정·복구할 수 없습니다.
+| 작업 | 방법 | 결과 |
+|------|------|------|
+| **Force Stop** | Active 상세 → Change Status > Force Stop → Confirm | 즉시 **Ended**, 이후 결제 주문 미적용, 재개 불가 |
+| **Delete** | Draft / Scheduled 상세 → Change Status > Delete → `delete` 입력 | **Deleted**, 조회만 가능 |
 
 ---
 
-### 알아두면 좋은 재고 처리
+### 5. 템플릿 · 멀티 등록
 
-- 증정 재고는 **SAP 재고와 별개**로, 프로모션에 입력한 수량으로 관리됩니다.
-- 주문이 접수되면 즉시 차감되고, 주문이 **취소**되면 다시 늘어납니다. (**반품** 시에는 늘어나지 않음)
-- 증정 재고가 모두 소진되면 프로모션은 자동으로 **Ended** 가 되고, 주문은 프로모션 없이 정상 수집됩니다.
+> 화면 : **Promotion > Template**
 
----
+- 템플릿 = **Basic Info · Target · Reward** 만 저장 (기간 · 채널 · 증정 수량은 저장하지 않음)
+- 만드는 방법 : **+ New Template** 또는 등록 화면의 **Save as Template**
+- 불러오기 : 등록 화면의 **Load Template** (신규 등록 · Draft 에서만)
 
-### 프로모션 목록 조회
+#### ✅ Multi Register (여러 채널 한 번에 등록)
 
-#### ✅ 조회 방법
-
-1. **Promotion > Promotion List** 진입
-    - 진입 직후 기본 조건(**Status = Active**, **Promotion Period = 오늘 기준 ±3개월**)으로 조회된 목록이 보입니다.
-2. 검색 조건 입력 후 **Search**
-    - **Reset** 을 누르면 기본 조건으로 되돌아갑니다.
-3. 목록에서 **Title** 을 클릭하면 상세(수정) 화면으로 이동합니다.
-
-| 검색 항목 | 사용 방법 |
-|-----------|-----------|
-| **Search** | ID / Title / Created By / Updated By / Reward Product Name / Reward SAP Code / Target Product Name / Target SAP Code 중 선택 후 입력 |
-| **Promotion Period** | 검색 기간과 프로모션 기간이 **하루라도 겹치면** 조회 |
-| **Status** | Scheduled / Active / Ended / Draft / Deleted |
-| **Channel** | 현재 Brand & Corp 의 채널 |
+1. 템플릿 카드 **Multi Register**
+2. 채널 체크 → 채널마다 행 1개 (= 프로모션 1건)
+3. 행마다 이름 · Start / End 입력, 같은 채널 기간 나누기는 **+ Period**
+4. 등록 → 모두 **Draft** 로 생성
+5. 각 프로모션에서 **Total / Alert 입력 후 Save** 해야 적용
 
 :::tip
-- **Title** 은 한 줄에 키워드 1개만 입력할 수 있고, **2글자 이상** 입력해야 검색됩니다. (부분일치)
-- Title 외 항목은 **줄바꿈으로 여러 키워드**를 한 번에 검색할 수 있습니다. SAP Code 목록을 붙여넣어 검색할 때 유용해요.
+GWP 는 채널을 1개만 고를 수 있으니, 같은 GWP 를 여러 채널에서 진행할 땐 Multi Register 를 사용하세요.
 :::
 
-#### ✅ 목록에서 확인할 수 있는 정보
+👉 상세 : [프로모션 템플릿](/docs/promotion/promotion-template)
 
-| 컬럼 | 설명 |
+---
+
+### 6. 주문 · 재고에서 확인
+
+> 화면 : **Order > Order List > 주문 상세**
+
+| 항목 | 내용 |
 |------|------|
-| **Target Type** | Specific Product / Order Amount / All Product |
-| **Reward Product** | 증정 제품 (`제품명 · SKU`). Order Amount 는 구간별로 잔여 재고가 가장 적은 제품 1개 표시 |
-| **Stock (Remaining / Total)** | 증정 잔여 / 전체 수량. **조회 시점 기준**이라 최신 수량은 **Search** 또는 **Refresh** 로 다시 확인 |
-| **Trigger Channels** | 적용 채널 (3개 초과 시 `+n more` 클릭하여 펼치기) |
-| **Updated By** | 마지막 수정자 (수정 이력이 없으면 `-`) |
+| GWP | 별도 아이템(행)으로 표시, 창고에 **제품 라인**으로 전송 |
+| Packaging Benefit | 구매 제품 **하위 구성품**으로 표시, 창고에 **묶음 코드**로 전송 (반품 시 회수 불필요) |
 
-#### ✅ 보기 방식 전환 (List View / Calendar View)
+| 증정 재고 | 동작 |
+|-----------|------|
+| 관리 기준 | **SAP 재고와 별개**, 프로모션에 입력한 수량 |
+| 주문 접수 | 즉시 차감 |
+| 주문 취소 | 복구 |
+| 반품 | **복구 안 됨** |
+| 재고 소진 | 프로모션 자동 **Ended**, 이후 주문은 증정품 없이 정상 수집 |
 
-결과 건수(`N results`) 오른쪽 토글로 전환합니다. 두 화면은 같은 검색 결과를 보여줍니다.
-
-- **List View** : 기본 목록 화면
-- **Calendar View** : 월 단위 캘린더에 프로모션 기간을 바로 표시
-    - `‹` `›` 로 월 이동, **Today** 로 이번 달 이동
-    - 종료일 없는 상시 프로모션은 캘린더 위 **Always-on** 영역에 따로 표시
-    - Always-on 토글로 **Include Always-on / Exclude Always-on / Always-on Only** 선택
-    - 바(또는 칩)를 클릭하면 하단에 요약 패널이 열리고, **Open Promotion** 으로 상세 화면 이동
-
-#### ✅ Export / Import
-
-| 버튼 | 사용 방법 |
-|------|-----------|
-| **Export** | 현재 검색 결과 전체를 엑셀로 다운로드 (`IIC_OMS_Promotion_List_{Brand}_{Corp}_YYYYMMDD_HHmm.xlsx`) |
-| **Import > Download Template** | 일괄 등록용 엑셀 템플릿 다운로드 |
-| **Import > Upload Excel** | 작성한 템플릿 업로드 → 프로모션이 **Draft** 로 일괄 생성 (Created By = `import`) |
-
-:::info
-Import 시 오류가 있는 행만 건너뛰고 나머지는 정상 등록됩니다. 건너뛴 행은 우측 상단 알림에 `Row N: 오류 항목` 으로 안내되니, 해당 행을 수정해 다시 업로드하세요.  
-Import 로 만든 프로모션은 Draft 상태이므로 **내용 확인 후 Save** 해야 적용됩니다.
-:::
-
----
-
-### 프로모션 템플릿 (Promotion Template)
-
-> 메뉴 위치 : **Promotion > Template**  
-> 반복해서 쓰는 **Basic Info · Target · Reward** 설정을 템플릿으로 저장해 두고, 여러 채널에 프로모션을 **한 번에 등록(Multi Register)** 할 수 있습니다.
-
-#### ✅ 템플릿 조회
-
-- **Promotion Type**(All / GWP · Free Gift / Packaging Benefit) 과 **Search**(Title / Reward Product Name / Reward SAP Code / Target Product Name / Target SAP Code) 로 검색합니다.
-- 템플릿은 카드 형태로 보이며, 카드에서 **Promotion Type · Target Type · Reward 제품**을 확인할 수 있습니다. (최근 생성 순)
-
-#### ✅ 템플릿 만들기
-
-1. **+ New Template** 클릭 (상단 버튼 또는 점선 카드)
-2. 팝업에서 3개 영역 입력
-    - **Basic Info** : Template Name, Promotion Type, Promotion Goal
-    - **Target** : Specific Product / Order Amount / All Products 와 대상 제품·조건
-    - **Reward · Benefit** : Reward Type, 증정 제품
-3. **Save**
-    - 필수값(Template Name, 대상 제품 또는 최소 금액, Reward 제품)이 비어 있으면 Save 가 비활성화됩니다.
-
-:::info
-템플릿에는 **기간 · 채널 · 상태 · 증정 수량**이 저장되지 않습니다. 기간과 채널은 멀티 등록 시, 증정 수량은 생성된 각 프로모션에서 입력합니다.  
-프로모션 등록 화면에서 **Save as Template** 으로 현재 입력값을 템플릿으로 저장할 수도 있습니다.
-:::
-
-#### ✅ 여러 채널에 한 번에 등록 (Multi Register)
-
-1. 템플릿 카드에서 **Multi Register** 클릭
-2. 등록할 **채널 체크** → 채널마다 행이 1개씩 추가됩니다. (채널 1개 = 프로모션 1건)
-    - Option Select 템플릿은 자사몰(Official) 채널만 선택할 수 있습니다.
-3. 행마다 **Promotion Name**(기본값 `템플릿 이름 · 채널명`), **Start / End** 입력
-    - 종료일 없이 운영하려면 **Always on** 체크
-    - 같은 채널에 기간을 나눠 여러 번 진행하려면 **+ Period** 로 행 추가 (이름 뒤에 `· 2차`, `· 3차` 자동 부여)
-4. 등록하면 행마다 프로모션이 **Draft** 로 생성되어 Promotion List 에 추가됩니다.
-    - 1건이면 해당 프로모션 상세 화면으로, 2건 이상이면 Promotion List 로 이동합니다.
-5. 생성된 각 프로모션에서 **증정 수량(Total / Alert)** 을 입력하고 **Save** 해야 적용됩니다.
-
-:::tip
-End 를 비워둔 행이 있으면 등록 전에 Always-on 으로 저장할지 확인 팝업이 뜹니다. **Confirm** 하면 해당 행은 Always on 으로 생성되고, **Cancel** 하면 입력값을 유지한 채 등록이 취소됩니다.
-:::
-
-#### ✅ 템플릿 수정·삭제
-
-- **수정** : 카드의 **Edit** 클릭 → 팝업에서 수정 후 **Save**
-- **삭제** : 카드의 휴지통 아이콘 또는 편집 팝업의 **Delete** → 확인 창에서 **Delete**
-- 템플릿을 수정·삭제해도 **이미 생성된 프로모션에는 영향이 없습니다.**
