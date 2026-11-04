@@ -10,9 +10,13 @@ OMS only shows you data within the **brand × corporation** scope granted to you
 
 ## How to Request
 
-1. Open the **Request Permission** window.
-2. In the **Brand–Corp matrix**, check the **brand × corporation** combinations you want to access.
+**Menu:** Header user menu > **My Info** > **Permissions**
+
+1. In the header at the top right of the screen, click **your email**, then click **My Info**.
+2. Click the **"Request Permission"** button to the right of the **Permissions** title.
+3. In the **Select each brand and corporation you want to access** table, select the checkboxes for the **brand × corporation** combinations you need.
    - The selectable corporations differ by brand.
+   - Brand–corporation combinations that are already approved or in **AWAITING** status are shown checked and disabled, and cannot be selected again.
 
    | Brand | Selectable Corporations |
    |--------|------------------|
@@ -21,15 +25,15 @@ OMS only shows you data within the **brand × corporation** scope granted to you
    | ATS | KR |
    | NUF | KR |
 
-3. Enter the reason you need the permission in **Reason**.
-4. Submit the request with **"Submit"**.
+4. Enter the reason for your request in the **Reason** field.
+5. Click **"Submit"**. A **Success** notification appears and the window closes.
 
 ---
 
 ## After Requesting
 
-- The requested permission enters the **Request (awaiting approval)** status.
-- Once an administrator approves it, you will be able to see data within that scope.
+- The requested permission enters the **AWAITING** status.
+- You can use the permission once the **Admin** of that brand and corporation approves it.
 - It is normal for the data to remain hidden until approval.
 
 :::tip
