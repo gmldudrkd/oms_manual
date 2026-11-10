@@ -22,3 +22,21 @@ For the D2C (own-brand) mall, both orders and claims are integrated in real time
 | Farfetch order confirmation / tracking-number creation | :00, :20, :40 | Hourly | Confirms Farfetch orders placed more than 1 hour ago and updates the tracking number. |
 | Farfetch shipment request | :40 | Hourly | Processes shipment requests for confirmed Farfetch orders. |
 | Farfetch claim collection | :35 | Hourly | Collects cancellation/return claims received on the Farfetch channel. |
+
+## TAM KR
+| Job | Run Time (KST) | Frequency | Description |
+| --- | --- | --- | --- |
+| Kakao order collection (before shipping address input) | :25 | Hourly | Collects paid Kakao orders that do not yet have a shipping address. |
+| Kakao order collection (after shipping address input) | :35 | Hourly | Collects Kakao orders that have a shipping address. |
+| Kakao order confirmation | :10, :30, :50 | Hourly | Confirms Kakao orders (Preparing for Shipment). |
+| Kakao claim collection | :45 | Hourly | Collects cancellation/return claims received on the Kakao channel. |
+| Kakao pre-address cancellation check | :50 | Hourly | Checks for cancellations made before the shipping address is entered on the Kakao channel. |
+| Kakao exchange/return tracking-number collection | :55 | Hourly | Collects whether return tracking numbers have been entered for Kakao exchanges/returns. |
+| SSG order collection | :35 | Hourly | Collects paid orders from the SSG channel. |
+| SSG order confirmation | :10, :30, :50 | Hourly | Confirms SSG orders (Preparing for Shipment). |
+| SSG claim collection | :45 | Hourly | Collects cancellation/return claims received on the SSG channel. |
+| Naver order collection | Every 15 min | 15 min | Collects paid orders from the Naver channel. |
+| Naver order confirmation | :20 | Hourly | Confirms Naver orders (Preparing for Shipment). |
+| Naver claim collection | Every 15 min | 15 min | Collects claims received on the Naver channel. Claims are not yet shown in the OMS UI at this step. |
+| Naver claim creation (return tracking number created) | :25 | Hourly | Creates OMS claims for Naver claims that have a return tracking number. (Shown in the UI from this point.) |
+| Lotte (ShopLinker) | - | - | Same as the GM KR ShopLinker schedule. (Paid-order collection :15 / Order confirmation :00, :20, :40 / Claim collection :25) |
