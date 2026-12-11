@@ -32,6 +32,7 @@ For the D2C (own-brand) mall, both orders and claims are integrated in real time
 | Kakao claim collection | :45 | Hourly | Collects cancellation/return claims received on the Kakao channel. |
 | Kakao pre-address cancellation check | :50 | Hourly | Checks for cancellations made before the shipping address is entered on the Kakao channel. |
 | Kakao exchange/return tracking-number collection | :55 | Hourly | Collects whether return tracking numbers have been entered for Kakao exchanges/returns. |
+| Kakao tracking-number transmission | Every 5 min | 5 min | Tracking numbers are saved to a queue at the Packed stage, and every 5 minutes the queued tracking numbers are sent to the Kakao channel. (sent in batches of 100 every 3 seconds) |
 | SSG order collection | :35 | Hourly | Collects paid orders from the SSG channel. |
 | SSG order confirmation | :10, :30, :50 | Hourly | Confirms SSG orders (Preparing for Shipment). |
 | SSG claim collection | :45 | Hourly | Collects cancellation/return claims received on the SSG channel. |
